@@ -1,0 +1,189 @@
+body {
+  font-family: Arial;
+  padding: 20px;
+  background: #f5f5f5;
+}
+
+.card {
+  max-width: 480px;
+  margin: auto;
+  padding: 20px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- MODAL ---------- */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal {
+  background: white;
+  padding: 24px;
+  border-radius: 14px;
+  width: 90%;
+  max-width: 420px;
+
+  transform: translateY(20px) scale(0.98);
+  opacity: 0;
+  transition: all 0.25s ease;
+}
+
+.modal-overlay.active .modal {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+/* ---------- FORM STACK ---------- */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  gap: 6px;
+}
+
+input, textarea, select {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* ---------- ACTIONS ---------- */
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+button {
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #007bff;
+  color: white;
+}
+
+button:last-child {
+  background: #aaa;
+}
+
+button:focus {
+  outline: 2px solid black;
+}
+
+/* ---------- EXPAND ANIMATION ---------- */
+#collapsible {
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.collapsed {
+  max-height: 60px;
+}
+
+.expanded {
+  max-height: 500px;
+}
+
+/* ---------- PRIORITY COLORS ---------- */
+.indicator.low { background: #22c55e; }
+.indicator.medium { background: #f59e0b; }
+.indicator.high { background: #ef4444; }
+
+/* ---------- OVERDUE ---------- */
+.overdue {
+  color: #ef4444;
+  font-weight: bold;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+}
+
+.priority-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.high {
+  background: red;
+}
+.medium {
+  background: orange;
+}
+.low {
+  background: green;
+}
+
+.collapsed {
+  max-height: 40px;
+  overflow: hidden;
+}
+
+.tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.actions {
+  margin-top: 10px;
+}
+
+.hidden {
+  display: none;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+.overdue {
+  color: red;
+}
+
+button:focus {
+  outline: 2px solid blue;
+}
